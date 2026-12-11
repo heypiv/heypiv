@@ -86,6 +86,6 @@ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'appl
 const data=await r.json();wait.textContent='';wait.innerHTML=(data.text||data.error||'Try again.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');if(data.text){history.push({role:'assistant',content:data.text});localStorage.setItem('pivHistory',JSON.stringify(history.slice(-30)));followUps();}}
 catch(err){wait.textContent='piv could not connect. Check internet and try again.'}}
 function talk(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice typing is not supported in this browser yet.');return}const r=new SR();r.lang='en-US';r.onresult=e=>{input.value=e.results[0][0].transcript};r.start()}
-document.querySelectorAll('.drawer p').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>{drawer.classList.remove('open');input.value=el.textContent.trim()+': ';input.focus()}});history.slice(-10).forEach(m=>addMsg(m.role,m.content,true));applyUser();
+document.querySelectorAll('.drawer p').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>{drawer.classList.remove('open');input.value=el.textContent.trim()+': ';input.focus()}});applyUser();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
