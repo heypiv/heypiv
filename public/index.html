@@ -14,7 +14,7 @@ button{cursor:pointer}.top{display:flex;justify-content:space-between;align-item
 h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5b4a8a;font-weight:650}
 .quote{margin:20px auto 0;max-width:560px;font-style:italic;color:#6d28d9}.quote small{display:block;font-style:normal;color:#7a6aa8;margin-top:4px}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
-.chip{border:1px solid #c9b8ff;background:#ffffffcc;border-radius:999px;padding:11px 18px;font-weight:550}.chip{color:#241b3a}.chip b{color:#a78bfa;font-weight:900}
+.chip{border:1px solid #c9b8ff;background:#ffffffcc;border-radius:999px;padding:11px 20px;font-weight:450;letter-spacing:.01em}.chip{color:#241b3a}.chip .first{color:#8b5cf6;font-weight:450}
 .chat{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 .msg{max-width:82%;padding:13px 16px;border-radius:20px;line-height:1.55;white-space:pre-wrap;background:#fff;align-self:flex-start;box-shadow:0 6px 20px #7c5cff18}
 .msg.me{align-self:flex-end;background:#7c3aed;color:#fff}
@@ -27,7 +27,7 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 .card input{width:100%;padding:13px;border:1px solid #d8ccff;border-radius:14px;margin:8px 0;font:inherit}
 .primary{width:100%;padding:14px;border:0;border-radius:14px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:#fff;transform:translateX(-105%);transition:.25s;padding:20px;overflow:auto;z-index:5;box-shadow:20px 0 50px #0002}
-.drawer.open{transform:none}.drawer h3,.drawer summary{margin:18px 0 6px;color:#6d28d9;cursor:pointer;font-size:17px}.drawer details p{margin-left:14px;line-height:1.9}.drawer p{margin:6px 0;color:#554a75}
+.drawer.open{transform:none}.drawer summary{margin:14px 0 6px;color:#3f365e;cursor:pointer;font-size:16px;font-weight:550;background:#f3efff;border-radius:12px;padding:9px 12px}.drawer details:nth-of-type(2) summary{background:#e8f6ff}.drawer details:nth-of-type(3) summary{background:#fff1e6}.drawer details:nth-of-type(4) summary{background:#ffeef6}.drawer details:nth-of-type(5) summary{background:#eafaf1}.drawer details p{margin-left:14px;line-height:1.9}.drawer p{margin:6px 0;color:#554a75}
 .note{text-align:center;color:#6b5b96;font-size:13px;margin-top:14px}
 @media(prefers-color-scheme:dark){body{background:linear-gradient(160deg,#1d1433,#2a1b4d);color:#f4f0ff}.sub,.note{color:#cbbcff}.msg{background:#2e2152;color:#fff}.chip,.pill{background:#2e2152;color:#fff}}
 </style></head><body>
@@ -35,26 +35,25 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 <div class="logo"><img src="/logo.png" alt="piv"></div>
 <button class="pill" id="loginBtn" onclick="openLogin()">Login</button></header>
 
-<aside class="drawer" id="drawer"><div class="logo"><img src="/logo.png"> piv</div>
-<details open><summary><b>P · Plan</b></summary><p>Tasks<br>Agenda<br>Reminder Calls</p></details>
-<details><summary><b>I · Insight</b></summary><p>Compare 3 AIs<br>Sources &amp; Papers</p></details>
-<details><summary><b>V · Verdict</b></summary><p>Second Opinion<br>Scam Check<br>Fair Check</p></details>
+<aside class="drawer" id="drawer"><button class="pill" onclick="newChat()">＋ New chat</button> <button class="pill" onclick="drawer.classList.remove('open')">✕ Close</button><div style="display:flex;justify-content:space-between;align-items:center"><div class="logo"><img src="/logo.png" alt="piv"></div><button class="pill" onclick="drawer.classList.remove('open')" aria-label="Close menu">✕</button></div>
+<details open><summary><span style="color:#8b5cf6">P</span>lan</summary><p>Tasks<br>Agenda<br>Reminder Calls</p></details>
+<details><summary><span style="color:#8b5cf6">I</span>nsight</summary><p>Compare 3 AIs<br>Sources &amp; Papers</p></details>
+<details><summary><span style="color:#8b5cf6">V</span>erdict</summary><p>Second Opinion<br>Scam Check<br>Fair Check</p></details>
 <details><summary><b>Personal · Only you</b></summary><p>Personal Tasks<br>Outfit Check<br>Body &amp; Balance<br>Shopping<br>Finance<br>Private Vault 🔒</p></details>
 <details><summary><b>Grow &amp; Life</b></summary><p>Interview<br>Jobs<br>Students<br>Visa &amp; Documents<br>Garage<br>Wealth<br>All Spaces</p></details><details><summary><b>Recents</b></summary><p>Your chats auto-organize here.</p></details>
 <p class="note">piv, made yours. Growing with you.</p></aside>
 
 <main class="wrap">
-<section class="hero" id="hero"><img src="/logo.png" alt="piv logo">
-<h1>What's on your mind?</h1><div class="sub">Confused? Ask <span id="nickLabel">piv</span>.</div>
+<section class="hero" id="hero"><h1>What's on your mind?</h1><div class="sub">Confused? Ask <span id="nickLabel">piv</span>.</div>
 <div class="quote" id="quote"></div>
 </section><form class="composer" onsubmit="sendMsg(event)">
 <button type="button" class="icon" title="Attach coming soon" onclick="alert('Photo and document attach is coming soon.')">+</button>
 <textarea id="input" rows="1" placeholder="Ask piv anything…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg(event)}"></textarea>
 <button type="button" class="icon" title="Talk" onclick="talk()">🎙️</button>
 <button class="icon send" title="Send">↑</button></form><div class="chips">
-<button class="chip" onclick="setMode('Plan','Plan my day and tasks: ')"><b>P</b>lan</button>
-<button class="chip" onclick="setMode('Insight','Compare views on: ')"><b>I</b>nsight</button>
-<button class="chip" onclick="setMode('Verdict','Give me a second opinion: ')"><b>V</b>erdict</button>
+<button class="chip" onclick="setMode('Plan','Plan my day and tasks: ')"><span class="first">P</span>lan</button>
+<button class="chip" onclick="setMode('Insight','Compare views on: ')"><span class="first">I</span>nsight</button>
+<button class="chip" onclick="setMode('Verdict','Give me a second opinion: ')"><span class="first">V</span>erdict</button>
 </div>
 <div class="chat" id="chat"></div>
 <p class="note">piv can make mistakes. Check important decisions. · <a href="#" onclick="alert('Privacy: chats saved on your device in testing version. Do not share sensitive documents yet.');return false">Privacy</a> · <a href="#" onclick="alert('Terms: piv gives information and second opinions, not legal/medical advice.');return false">Terms</a></p>
@@ -76,10 +75,10 @@ let user=JSON.parse(localStorage.getItem('pivUser')||'null');
 const quotes=['Before you say yes, ask piv.','Small steps daily beat big plans someday.','Confused is not weak. Confused is the start of clear.','Study hard, work smart, rest guilt-free.','Your future self is watching today kindly.'];
 quote.innerHTML='“'+quotes[new Date().getDate()%quotes.length]+'”<small>Quote of the day</small>';
 function applyUser(){ if(user){loginBtn.textContent='Hi, '+(user.name||'friend'); nickLabel.textContent=user.nickname||'piv'; input.placeholder='Ask '+(user.nickname||'piv')+' anything…';}}
-function openLogin(){loginModal.classList.add('open')}
+function newChat(){history=[];localStorage.removeItem('pivHistory');chat.innerHTML='';hero.style.display='';document.querySelector('.chips').style.display='flex';drawer.classList.remove('open');const c=document.querySelector('.composer');c.style.position='';c.style.left='';c.style.transform='';c.style.bottom=''}document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!e.target.closest('button'))drawer.classList.remove('open')});function openLogin(){loginModal.classList.add('open')}
 function saveLogin(){user={name:userName.value.trim(),email:userEmail.value.trim(),nickname:userNickname.value.trim()||'piv',roles:[...document.querySelectorAll('.role:checked')].map(x=>x.value)};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
 function setMode(m,prefix){mode=m;input.value=prefix;input.focus()}
-function addMsg(role,text){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);if(role==='user'){hero.style.display='none';document.querySelector('.chips').style.display='none';const c=document.querySelector('.composer');c.style.position='fixed';c.style.left='50%';c.style.transform='translateX(-50%)';c.style.bottom='16px';}window.scrollTo(0,document.body.scrollHeight);return d}
+function addMsg(role,text,restore){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);if(role==='user'&&!restore){hero.style.display='none';document.querySelector('.chips').style.display='none';const c=document.querySelector('.composer');c.style.position='fixed';c.style.left='50%';c.style.transform='translateX(-50%)';c.style.bottom='16px';}window.scrollTo(0,document.body.scrollHeight);return d}
 function followUps(){const f=document.createElement('div');f.className='follow';['Compare 3 AIs','Fair Check','Plan next steps','Explain simply'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{input.value=x+': ';input.focus()};f.appendChild(b)});chat.appendChild(f)}
 async function sendMsg(e){e.preventDefault();const text=input.value.trim();if(!text)return;input.value='';addMsg('user',text);history.push({role:'user',content:text});
 const wait=addMsg('assistant','● ● ●');
@@ -87,6 +86,6 @@ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'appl
 const data=await r.json();wait.textContent='';wait.innerHTML=(data.text||data.error||'Try again.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');if(data.text){history.push({role:'assistant',content:data.text});localStorage.setItem('pivHistory',JSON.stringify(history.slice(-30)));followUps();}}
 catch(err){wait.textContent='piv could not connect. Check internet and try again.'}}
 function talk(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice typing is not supported in this browser yet.');return}const r=new SR();r.lang='en-US';r.onresult=e=>{input.value=e.results[0][0].transcript};r.start()}
-document.querySelectorAll('.drawer p').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>{drawer.classList.remove('open');input.value=el.textContent.trim()+': ';input.focus()}});history.slice(-10).forEach(m=>addMsg(m.role,m.content));applyUser();
+document.querySelectorAll('.drawer p').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>{drawer.classList.remove('open');input.value=el.textContent.trim()+': ';input.focus()}});history.slice(-10).forEach(m=>addMsg(m.role,m.content,true));applyUser();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
