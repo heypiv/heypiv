@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents: clean })
+      body: JSON.stringify({ system_instruction: { parts: [{ text: system + ' Use Google Search grounding for current news, prices, weather, dates, and cite sources with links/dates in answer.' }] }, contents: clean, tools: [{ google_search: {} }] })
     });
     const data = await r.json();
     if (!r.ok) return res.status(r.status).json({ error: data?.error?.message || 'piv brain is busy. Try again.' });
