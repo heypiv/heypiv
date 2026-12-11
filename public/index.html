@@ -20,16 +20,16 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 .msg.me{align-self:flex-end;background:#7c3aed;color:#fff}
 .follow{display:flex;gap:8px;flex-wrap:wrap}.follow button{border:1px solid #c9b8ff;background:#fff;border-radius:999px;padding:7px 12px}
 .composer{margin:14px auto;width:min(860px,94vw);background:#fff;border:1px solid #d8ccff;border-radius:28px;display:flex;gap:8px;padding:10px;box-shadow:0 18px 50px #4c1d9533}
-.composer textarea{flex:1;border:0;outline:0;resize:none;font:inherit;padding:10px;max-height:120px}
+.composer textarea{color:#241b3a;background:#fff;flex:1;border:0;outline:0;resize:none;font:inherit;padding:10px;max-height:120px}
 .icon{width:44px;height:44px;border-radius:50%;border:0;background:#f1ebff;font-size:19px}.send{background:#7c3aed;color:#fff}
 .modal{position:fixed;inset:0;background:#241b3a88;display:none;place-items:start center;padding:16px;overflow-y:auto;overscroll-behavior:contain;z-index:20}.modal.open{display:grid}
 .card{background:#fff;color:#241b3a;border-radius:26px;padding:26px;max-width:440px;width:100%;text-align:center;max-height:calc(100dvh - 32px);overflow-y:auto}.card h2,.card p,.card label{color:#241b3a}.card img{width:72px;height:72px;border-radius:20px}
-.card input{width:100%;padding:13px;border:1px solid #d8ccff;border-radius:14px;margin:8px 0;font:inherit}
+.card input[type=text],.card input:not([type=checkbox]){width:100%;padding:13px;border:1px solid #d8ccff;border-radius:14px;margin:8px 0;font:inherit;color:#241b3a;background:#fff}.card input[type=checkbox]{width:auto;accent-color:#7c3aed;margin:0 4px 0 0}.card small{color:#554a75}
 .primary{width:100%;padding:14px;border:0;border-radius:14px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px}
-.drawer{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:min(300px,84vw);background:#fff;transform:translateX(-105%);transition:.25s;padding:20px;overflow:auto;z-index:5;box-shadow:20px 0 50px #0002}
+.drawer{color:#241b3a;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:min(300px,84vw);background:#fff;transform:translateX(-105%);transition:.25s;padding:20px;overflow:auto;z-index:5;box-shadow:20px 0 50px #0002}
 .drawer.open{transform:none}.drawer summary{margin:0;color:#241b3a;cursor:pointer;font-size:14px;font-weight:500;padding:10px 4px;border-bottom:1px solid #f0ebff;list-style:none}.drawer summary::-webkit-details-marker{display:none}.drawer details p{margin-left:14px;line-height:1.9}.drawer p{margin:6px 0;color:#554a75}
 .note{text-align:center;color:#6b5b96;font-size:13px;margin-top:14px}
-@media(prefers-color-scheme:dark){body{background:linear-gradient(160deg,#1d1433,#2a1b4d);color:#f4f0ff}.sub,.note{color:#cbbcff}.msg{background:#2e2152;color:#fff}.chip,.pill{background:#2e2152;color:#fff}}
+@media(prefers-color-scheme:dark){body{background:linear-gradient(160deg,#1d1433,#2a1b4d);color:#f4f0ff}.sub,.note{color:#cbbcff}.msg{background:#2e2152;color:#fff}.msg.me{background:#7c3aed}.chip{background:#2e2152;color:#fff}.top .pill{background:#2e2152;color:#fff;border-color:#5b4a8a}.drawer .pill,.card .pill,.follow button{background:#f7f3ff;color:#241b3a}.quote{color:#c4b5fd}.quote small{color:#cbbcff}}.spaceBtn{display:block;width:100%;text-align:left;margin:3px 0;border:0;background:transparent;color:#241b3a;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px}.spaceBtn:hover{background:#f3efff}#attachChip{display:none;max-width:860px;margin:8px auto 0;background:#fff;border:1px solid #d8ccff;border-radius:999px;padding:7px 14px;font-size:13px;color:#241b3a;width:fit-content}
 </style></head><body>
 <header class="top"><button class="pill" onclick="drawer.classList.toggle('open')">☰ Menu</button>
 <div class="logo"><img src="/logo.png" alt="piv"></div>
@@ -40,17 +40,17 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 <details><summary><span style="color:#8b5cf6">I</span>nsight</summary><p>Compare 3 AIs<br>Sources &amp; Papers</p></details>
 <details><summary><span style="color:#8b5cf6">V</span>erdict</summary><p>Second Opinion<br>Scam Check<br>Fair Check</p></details>
 <details><summary>Personal</summary><p>Personal Tasks<br>Outfit Check<br>Body &amp; Balance<br>Shopping<br>Finance<br>Private Vault 🔒</p></details>
-<details><summary>Grow &amp; Life</summary><p>Interview<br>Jobs<br>Students<br>Visa &amp; Documents<br>Garage<br>Wealth<br>All Spaces</p></details><details><summary>📌 Remember</summary><p id="rememberList"></p><p><button class="pill" onclick="addRemember()">＋ Pin something</button></p></details><details><summary>Recents</summary><p>Your chats auto-organize here.</p></details>
+<details><summary>Grow &amp; Life</summary><p>Interview<br>Jobs<br>Students<br>Visa &amp; Documents<br>Garage<br>Wealth<br>All Spaces</p></details><details><summary>📌 Remember</summary><p id="rememberList"></p><p><button class="pill" onclick="addRemember()">＋ Pin something</button></p></details><details><summary>Recents</summary><p id="recentList">Your recent questions will appear here.</p></details>
 <p style="text-align:center;color:#8a7bb5;font-size:12px;margin-top:auto;padding-top:24px">piv, made yours. Growing with you.<br>Trial version by <i style="font-size:11px;color:#a78bfa">Bujji</i></p></aside>
 
 <main class="wrap">
 <section class="hero" id="hero"><h1>What's on your mind?</h1><div class="sub">Confused? Ask <span id="nickLabel">piv</span>.</div>
 <div class="quote" id="quote"></div>
 </section><form class="composer" onsubmit="sendMsg(event)">
-<button type="button" class="icon" title="Attach coming soon" onclick="alert('Photo and document attach is coming soon.')">+</button>
+<button type="button" class="icon" title="Attach photo/doc/resume" onclick="document.getElementById('fileInput').click()">+</button><input id="fileInput" type="file" accept="image/*,.pdf,.txt,.md,.docx" aria-label="Attach photo, PDF resume, or text file" style="display:none" onchange="attachFile(this)">
 <textarea id="input" rows="1" placeholder="Ask piv anything…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg(event)}"></textarea>
 <button type="button" class="icon" title="Talk" onclick="talk()">🎙️</button>
-<button class="icon send" title="Send">↑</button></form><div class="chips">
+<button class="icon send" title="Send">↑</button></form><div id="attachChip"></div><div class="chips">
 <button class="chip" onclick="setMode('Plan','Plan my day and tasks: ')"><span class="first">P</span>lan</button>
 <button class="chip" onclick="setMode('Insight','Compare views on: ')"><span class="first">I</span>nsight</button>
 <button class="chip" onclick="setMode('Verdict','Give me a second opinion: ')"><span class="first">V</span>erdict</button>
@@ -61,31 +61,113 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 
 
 
-<div class="modal" id="loginModal"><div class="card"><img src="/logo.png">
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="card"><button class="pill" style="float:right" onclick="closeLogin()" aria-label="Close login">✕</button><img src="/logo.png">
 <h2 style="font-family:Georgia,serif;font-size:34px">piv, <span style="color:#a78bfa">made yours.</span><br>Growing with you.</h2><p>Hey, I'm piv. <b>Who are you?</b> Pick all that fit. Nothing fixed forever.</p>
 <input id="userName" placeholder="Your name"><input id="userEmail" type="email" placeholder="Email">
 <input id="userNickname" placeholder="What should you call me? (default piv)"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left"><label style="background:#f7f3ff;border-radius:16px;padding:14px"><input type="checkbox" class="role" value="Student"> 🎓 <b>Student</b><br><small>Classes, interviews, visa</small></label><label style="background:#f7f3ff;border-radius:16px;padding:14px"><input type="checkbox" class="role" value="Working"> 💼 <b>Working</b><br><small>Jobs, finance, garage</small></label><label style="background:#f7f3ff;border-radius:16px;padding:14px"><input type="checkbox" class="role" value="Family"> 🏠 <b>Family</b><br><small>Home, shopping, health</small></label><label style="background:#f7f3ff;border-radius:16px;padding:14px"><input type="checkbox" class="role" value="Business"> 🏪 <b>Business</b><br><small>Customers, bookings</small></label></div>  
 <button class="primary" onclick="saveLogin()">Start using piv</button>
 <p class="note">Testing login saved on this device. Full account login coming soon.</p>
-<button class="pill" onclick="loginModal.classList.remove('open');document.body.style.overflow=''">Continue as guest</button></div></div>
+<button class="pill" onclick="closeLogin()">Continue as guest</button></div></div>
 
 <script>
-let mode='chat', history=JSON.parse(localStorage.getItem('pivHistory')||'[]');
-let user=JSON.parse(localStorage.getItem('pivUser')||'null');
+let mode='chat', history=[], user=null, attached=null, sending=false;
+try{history=JSON.parse(localStorage.getItem('pivHistory')||'[]')}catch(e){history=[]}
+try{user=JSON.parse(localStorage.getItem('pivUser')||'null')}catch(e){user=null}
+const $=id=>document.getElementById(id);
+const drawer=$('drawer'),chat=$('chat'),input=$('input'),hero=$('hero'),loginModal=$('loginModal');
 const quotes=['Before you say yes, ask piv.','Small steps daily beat big plans someday.','Confused is not weak. Confused is the start of clear.','Study hard, work smart, rest guilt-free.','Your future self is watching today kindly.'];
-quote.innerHTML='“'+quotes[new Date().getDate()%quotes.length]+'”<small>Quote of the day</small>';
-function applyUser(){ if(user){loginBtn.textContent='Hi, '+(user.name||'friend'); nickLabel.textContent=user.nickname||'piv'; input.placeholder='Ask '+(user.nickname||'piv')+' anything…';}}
-function newChat(){history=[];localStorage.removeItem('pivHistory');chat.innerHTML='';hero.style.display='';document.querySelector('.chips').style.display='flex';drawer.classList.remove('open');const c=document.querySelector('.composer');c.style.position='';c.style.left='';c.style.transform='';c.style.bottom=''}document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!e.target.closest('button'))drawer.classList.remove('open')});function renderRemember(){let r=JSON.parse(localStorage.getItem('pivRemember')||'[]');rememberList.innerHTML=r.length?r.map((x,i)=>'📌 '+x+' <a href="#" onclick="delRemember('+i+');return false">✕</a>').join('<br>'):'Pin facts piv should remember.'}function addRemember(){let x=prompt('What should piv remember?');if(x){let r=JSON.parse(localStorage.getItem('pivRemember')||'[]');r.push(x);localStorage.setItem('pivRemember',JSON.stringify(r));renderRemember()}}function delRemember(i){let r=JSON.parse(localStorage.getItem('pivRemember')||'[]');r.splice(i,1);localStorage.setItem('pivRemember',JSON.stringify(r));renderRemember()}renderRemember();function openLogin(){loginModal.classList.add('open');document.body.style.overflow='hidden'}
-function saveLogin(){user={name:userName.value.trim(),email:userEmail.value.trim(),nickname:userNickname.value.trim()||'piv',roles:[...document.querySelectorAll('.role:checked')].map(x=>x.value),language:document.querySelector('input[name=lang]:checked')?.value||'English'};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');document.body.style.overflow='';applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
+$('quote').innerHTML='“'+quotes[new Date().getDate()%quotes.length]+'”<small>Quote of the day</small>';
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderMd(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function applyUser(){if(user){$('loginBtn').textContent='Hi, '+(user.name||'friend');$('nickLabel').textContent=user.nickname||'piv';input.placeholder='Ask '+(user.nickname||'piv')+' anything…';
+ $('userName').value=user.name||'';$('userEmail').value=user.email||'';$('userNickname').value=user.nickname==='piv'?'':(user.nickname||'');
+ document.querySelectorAll('.role').forEach(r=>r.checked=(user.roles||[]).includes(r.value));}}
+function openLogin(){loginModal.classList.add('open');document.body.style.overflow='hidden'}
+function closeLogin(){loginModal.classList.remove('open');document.body.style.overflow=''}
+function saveLogin(){user={name:$('userName').value.trim(),email:$('userEmail').value.trim(),nickname:$('userNickname').value.trim()||'piv',roles:[...document.querySelectorAll('.role:checked')].map(x=>x.value)};
+ try{localStorage.setItem('pivUser',JSON.stringify(user))}catch(e){}
+ closeLogin();applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
 function setMode(m,prefix){mode=m;input.value=prefix;input.focus()}
-function addMsg(role,text,restore){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);if(role==='user'&&!restore){hero.style.display='none';document.querySelector('.chips').style.display='none';const c=document.querySelector('.composer');c.style.position='fixed';c.style.left='50%';c.style.transform='translateX(-50%)';c.style.bottom='16px';}window.scrollTo(0,document.body.scrollHeight);return d}
-function followUps(){const f=document.createElement('div');f.className='follow';['Compare 3 AIs','Fair Check','Plan next steps','Explain simply'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{input.value=x+': ';input.focus()};f.appendChild(b)});chat.appendChild(f)}
-async function sendMsg(e){e.preventDefault();const text=input.value.trim();if(!text)return;input.value='';addMsg('user',text);history.push({role:'user',content:text});
-const wait=addMsg('assistant','● ● ●');
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,nickname:user?.nickname||'piv',language:user?.language||'English',mode})});
-const data=await r.json();wait.textContent='';wait.innerHTML=(data.text||data.error||'Try again.').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');if(data.text){history.push({role:'assistant',content:data.text});localStorage.setItem('pivHistory',JSON.stringify(history.slice(-30)));followUps();}}
-catch(err){wait.textContent='piv could not connect. Check internet and try again.'}}
-function talk(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice typing is not supported in this browser yet.');return}const r=new SR();r.lang='en-US';r.onresult=e=>{input.value=e.results[0][0].transcript};r.start()}
-document.querySelectorAll('.drawer p').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>{drawer.classList.remove('open');input.value=el.textContent.trim()+': ';input.focus()}});applyUser();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+const SPACE_PROMPTS={'Tasks':'Plan my tasks: ','Agenda':'Plan my agenda for today: ','Reminder Calls':'Set a reminder plan for: ',
+'Compare 3 AIs':'Compare different views on: ','Sources & Papers':'Find sources and papers about: ',
+'Second Opinion':'Give me a second opinion: should I ','Scam Check':'Is this a scam? Check this message/offer: ','Fair Check':'Fair price check, is this price fair: ',
+'Personal Tasks':'Help with my personal task: ','Outfit Check':'Outfit check — I will attach my photo and dress photo. Is this good for: ',
+'Body & Balance':'Body & Balance help (weight, food, routine): ','Shopping':'Shopping help, compare and suggest: ','Finance':'Finance help, can I afford / plan this: ',
+'Private Vault 🔒':'Private Vault is not a real locked vault yet — do not paste secrets here. Explain what I can safely plan: ',
+'Interview':'Interview preparation (company, role, expected questions, mock): ','Jobs':'Jobs help, find/plan for this role: ',
+'Students':'Student help (classes, OPT/CPT, deadlines): ','Visa & Documents':'Visa/document information (not legal advice), explain: ',
+'Garage':'Garage help, car buying/insurance/repair: ','Wealth':'Wealth help, savings/investing basics: ','All Spaces':'Show me what piv can help with for: '};
+function useSpace(x){x=x.trim();drawer.classList.remove('open');input.value=SPACE_PROMPTS[x]||(x+': ');input.focus()}
+// Build clickable sidebar options (once), excluding Remember/Recents containers
+document.querySelectorAll('.drawer details p').forEach(el=>{
+ if(el.id||el.querySelector('button'))return;
+ el.innerHTML=el.innerHTML.split('<br>').map(x=>x.trim()).filter(Boolean)
+   .map(x=>'<button type="button" class="spaceBtn" onclick="useSpace(this.textContent)">'+esc(x.replace(/&amp;/g,'&'))+'</button>').join('');});
+function renderRemember(){let r=[];try{r=JSON.parse(localStorage.getItem('pivRemember')||'[]')}catch(e){}
+ $('rememberList').innerHTML=r.length?r.map((x,i)=>'📌 '+esc(x)+' <a href="#" onclick="delRemember('+i+');return false" aria-label="Delete pin">✕</a>').join('<br>'):'Pin facts piv should remember.'}
+function addRemember(){const x=prompt('What should piv remember?');if(!x)return;let r=[];try{r=JSON.parse(localStorage.getItem('pivRemember')||'[]')}catch(e){}
+ r.push(x.trim().slice(0,200));try{localStorage.setItem('pivRemember',JSON.stringify(r))}catch(e){}renderRemember()}
+function delRemember(i){let r=[];try{r=JSON.parse(localStorage.getItem('pivRemember')||'[]')}catch(e){}r.splice(i,1);
+ try{localStorage.setItem('pivRemember',JSON.stringify(r))}catch(e){}renderRemember()}
+function renderRecents(){const qs=history.filter(m=>m.role==='user').slice(-6).reverse();
+ $('recentList').innerHTML=qs.length?qs.map(m=>'<button type="button" class="spaceBtn" onclick="reuseRecent(this.textContent)">'+esc(m.content.slice(0,60))+'</button>').join(''):'Your recent questions will appear here.'}
+function reuseRecent(t){drawer.classList.remove('open');input.value=t;input.focus()}
+function newChat(){history=[];attached=null;showAttach();mode='chat';
+ try{localStorage.removeItem('pivHistory')}catch(e){}
+ chat.innerHTML='';hero.style.display='';document.querySelector('.chips').style.display='flex';drawer.classList.remove('open');
+ const c=document.querySelector('.composer');c.style.position='';c.style.left='';c.style.transform='';c.style.bottom='';c.style.zIndex='';
+ input.value='';renderRecents();window.scrollTo(0,0);input.focus()}
+document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!e.target.closest('button'))drawer.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer.classList.remove('open');closeLogin()}});
+function addMsg(role,text){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');
+ if(role==='user')d.textContent=text;else d.innerHTML=renderMd(text);
+ chat.appendChild(d);
+ if(role==='user'){hero.style.display='none';document.querySelector('.chips').style.display='none';
+  const c=document.querySelector('.composer');c.style.position='fixed';c.style.left='50%';c.style.transform='translateX(-50%)';c.style.bottom='16px';c.style.zIndex='10';}
+ window.scrollTo(0,document.body.scrollHeight);return d}
+function followUps(){const f=document.createElement('div');f.className='follow';
+ ['Compare views','Fair Check','Plan next steps','Explain simply'].forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;
+  b.onclick=()=>{input.value=x+': ';input.focus()};f.appendChild(b)});chat.appendChild(f)}
+function showAttach(){const chip=$('attachChip');
+ if(attached){chip.style.display='block';chip.innerHTML='📎 '+esc(attached.name)+' <a href="#" onclick="attached=null;showAttach();return false">✕ remove</a>'}
+ else chip.style.display='none'}
+function attachFile(el){const f=el.files&&el.files[0];el.value='';if(!f)return;
+ if(f.size>3.5*1024*1024){alert('File is too big (max about 3.5 MB). Please use a smaller photo or PDF.');return}
+ const name=f.name.toLowerCase();
+ if(name.endsWith('.docx')||name.endsWith('.doc')){alert('Word files cannot be read yet. Please save/export it as PDF and attach the PDF.');return}
+ const isText=f.type.startsWith('text/')||name.endsWith('.txt')||name.endsWith('.md');
+ const isImg=f.type.startsWith('image/');const isPdf=f.type==='application/pdf'||name.endsWith('.pdf');
+ if(!isText&&!isImg&&!isPdf){alert('Please attach a photo, PDF (resume), or .txt file.');return}
+ const r=new FileReader();
+ r.onerror=()=>alert('Could not read that file. Try again.');
+ r.onload=()=>{if(isText){attached={name:f.name,type:'text/plain',text:String(r.result).slice(0,12000)}}
+   else attached={name:f.name,type:isPdf?'application/pdf':f.type,data:String(r.result).split(',')[1]};
+  showAttach();if(!input.value.trim())input.value='Analyze this file: '+f.name;input.focus()};
+ if(isText)r.readAsText(f);else r.readAsDataURL(f)}
+async function sendMsg(e){if(e)e.preventDefault();if(sending)return;
+ let text=input.value.trim();if(!text&&attached)text='Analyze this file: '+attached.name;if(!text)return;
+ sending=true;input.value='';addMsg('user',text);
+ let sendText=text;
+ if(attached&&attached.text)sendText=text+'\n\n[Attached file '+attached.name+' contents:]\n'+attached.text;
+ history.push({role:'user',content:sendText});
+ let loc=null;if(/weather|temperature|rain|snow|forecast|near me|nearby|restaurant/.test(text.toLowerCase())&&navigator.geolocation){loc=await new Promise(r=>navigator.geolocation.getCurrentPosition(p=>r({lat:p.coords.latitude,lon:p.coords.longitude}),()=>r(null),{timeout:4000}))} const fileToSend=attached&&attached.data?{name:attached.name,type:attached.type,data:attached.data}:null;
+ attached=null;showAttach();
+ const wait=addMsg('assistant','● ● ●');
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:history.slice(-12),nickname:(user&&user.nickname)||'piv',file:fileToSend,location:loc,mode})});
+  const data=await r.json().catch(()=>({}));
+  if(data.text){wait.innerHTML=renderMd(data.text);history.push({role:'assistant',content:data.text});
+   try{localStorage.setItem('pivHistory',JSON.stringify(history.slice(-30)))}catch(err){}
+   renderRecents();followUps();}
+  else wait.textContent=data.error||'piv could not answer. Try again in a moment.';}
+ catch(err){wait.textContent='piv could not connect. Check internet and try again.'}
+ sending=false;window.scrollTo(0,document.body.scrollHeight)}
+function talk(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice typing is not supported in this browser yet. Try Chrome, or type — piv understands English, Telugu, Hindi, Tenglish and Hinglish.');return}
+ const r=new SR();r.lang='en-IN';r.interimResults=false;
+ r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};
+ r.onerror=()=>alert('Mic did not work. Check microphone permission, or type your question.');
+ try{r.start()}catch(e){alert('Mic did not start. Try again.')}}
+renderRemember();renderRecents();applyUser();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>
