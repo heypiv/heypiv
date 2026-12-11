@@ -14,7 +14,7 @@ button{cursor:pointer}.top{display:flex;justify-content:space-between;align-item
 h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5b4a8a;font-weight:650}
 .quote{margin:20px auto 0;max-width:560px;font-style:italic;color:#6d28d9}.quote small{display:block;font-style:normal;color:#7a6aa8;margin-top:4px}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
-.chip{border:1px solid #c9b8ff;background:#ffffffcc;border-radius:999px;padding:11px 18px;font-weight:750}.chip b{color:#7c3aed}
+.chip{border:1px solid #c9b8ff;background:#ffffffcc;border-radius:999px;padding:11px 18px;font-weight:750}.chip{color:#241b3a}.chip b{color:#a78bfa;font-weight:900}
 .chat{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 .msg{max-width:82%;padding:13px 16px;border-radius:20px;line-height:1.55;white-space:pre-wrap;background:#fff;align-self:flex-start;box-shadow:0 6px 20px #7c5cff18}
 .msg.me{align-self:flex-end;background:#7c3aed;color:#fff}
@@ -27,7 +27,7 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 .card input{width:100%;padding:13px;border:1px solid #d8ccff;border-radius:14px;margin:8px 0;font:inherit}
 .primary{width:100%;padding:14px;border:0;border-radius:14px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:#fff;transform:translateX(-105%);transition:.25s;padding:20px;overflow:auto;z-index:5;box-shadow:20px 0 50px #0002}
-.drawer.open{transform:none}.drawer h3{margin:18px 0 6px;color:#6d28d9}.drawer p{margin:6px 0;color:#554a75}
+.drawer.open{transform:none}.drawer h3,.drawer summary{margin:18px 0 6px;color:#6d28d9;cursor:pointer;font-size:17px}.drawer details p{margin-left:14px;line-height:1.9}.drawer p{margin:6px 0;color:#554a75}
 .note{text-align:center;color:#6b5b96;font-size:13px;margin-top:14px}
 @media(prefers-color-scheme:dark){body{background:linear-gradient(160deg,#1d1433,#2a1b4d);color:#f4f0ff}.sub,.note{color:#cbbcff}.msg{background:#2e2152;color:#fff}.chip,.pill{background:#2e2152;color:#fff}}
 </style></head><body>
@@ -36,11 +36,11 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 <button class="pill" id="loginBtn" onclick="openLogin()">Login</button></header>
 
 <aside class="drawer" id="drawer"><div class="logo"><img src="/logo.png"> piv</div>
-<h3>P · Plan</h3><p>Tasks · Agenda · Reminder Calls</p>
-<h3>I · Insight</h3><p>Compare 3 AIs · Sources &amp; Papers</p>
-<h3>V · Verdict</h3><p>Second Opinion · Scam Check · Fair Check</p>
-<h3>Personal · Only you</h3><p>Personal Tasks · Outfit Check · Body &amp; Balance · Shopping · Finance · Private Vault</p>
-<h3>Grow &amp; Life</h3><p>Interview · Jobs · Students · Visa &amp; Documents · Garage · Wealth</p>
+<details open><summary><b>P · Plan</b></summary><p>Tasks<br>Agenda<br>Reminder Calls</p></details>
+<details><summary><b>I · Insight</b></summary><p>Compare 3 AIs<br>Sources &amp; Papers</p></details>
+<details><summary><b>V · Verdict</b></summary><p>Second Opinion<br>Scam Check<br>Fair Check</p></details>
+<details><summary><b>Personal · Only you</b></summary><p>Personal Tasks<br>Outfit Check<br>Body &amp; Balance<br>Shopping<br>Finance<br>Private Vault 🔒</p></details>
+<details><summary><b>Grow &amp; Life</b></summary><p>Interview<br>Jobs<br>Students<br>Visa &amp; Documents<br>Garage<br>Wealth<br>All Spaces</p></details><details><summary><b>Recents</b></summary><p>Your chats auto-organize here.</p></details>
 <p class="note">piv, made yours. Growing with you.</p></aside>
 
 <main class="wrap">
@@ -48,9 +48,9 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 <h1>What's on your mind?</h1><div class="sub">Confused? Ask <span id="nickLabel">piv</span>.</div>
 <div class="quote" id="quote"></div>
 <div class="chips">
-<button class="chip" onclick="setMode('Plan','Plan my day and tasks: ')"><b>P</b> Plan</button>
-<button class="chip" onclick="setMode('Insight','Compare views on: ')"><b>I</b> Insight</button>
-<button class="chip" onclick="setMode('Verdict','Give me a second opinion: ')"><b>V</b> Verdict</button>
+<button class="chip" onclick="setMode('Plan','Plan my day and tasks: ')"><b>P</b>lan</button>
+<button class="chip" onclick="setMode('Insight','Compare views on: ')"><b>I</b>nsight</button>
+<button class="chip" onclick="setMode('Verdict','Give me a second opinion: ')"><b>V</b>erdict</button>
 </div></section>
 <div class="chat" id="chat"></div>
 <p class="note">piv can make mistakes. Check important decisions. Free testing version.</p>
@@ -65,7 +65,7 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 <div class="modal" id="loginModal"><div class="card"><img src="/logo.png">
 <h2>piv, made yours.</h2><p>Growing with you.</p>
 <input id="userName" placeholder="Your name"><input id="userEmail" type="email" placeholder="Email">
-<input id="userNickname" placeholder="What should you call me? (default piv)">
+<input id="userNickname" placeholder="What should you call me? (default piv)"><p>Pick all that fit:</p><label><input type="checkbox" class="role" value="Student"> Student</label> <label><input type="checkbox" class="role" value="Working"> Working</label> <label><input type="checkbox" class="role" value="Family"> Family</label> <label><input type="checkbox" class="role" value="Business"> Business</label>
 <button class="primary" onclick="saveLogin()">Start using piv</button>
 <p class="note">Testing login saved on this device. Full account login coming soon.</p>
 <button class="pill" onclick="loginModal.classList.remove('open')">Continue as guest</button></div></div>
@@ -77,9 +77,9 @@ const quotes=['Small steps daily beat big plans someday.','Confused is not weak.
 quote.innerHTML='“'+quotes[new Date().getDate()%quotes.length]+'”<small>✨ Quote of the day ♡</small>';
 function applyUser(){ if(user){loginBtn.textContent='Hi, '+(user.name||'friend'); nickLabel.textContent=user.nickname||'piv'; input.placeholder='Ask '+(user.nickname||'piv')+' anything…';}}
 function openLogin(){loginModal.classList.add('open')}
-function saveLogin(){user={name:userName.value.trim(),email:userEmail.value.trim(),nickname:userNickname.value.trim()||'piv'};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
+function saveLogin(){user={name:userName.value.trim(),email:userEmail.value.trim(),nickname:userNickname.value.trim()||'piv',roles:[...document.querySelectorAll('.role:checked')].map(x=>x.value)};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
 function setMode(m,prefix){mode=m;input.value=prefix;input.focus()}
-function addMsg(role,text){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);hero.style.display='none';window.scrollTo(0,document.body.scrollHeight);return d}
+function addMsg(role,text){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);if(role==='user')hero.style.display='none';window.scrollTo(0,document.body.scrollHeight);return d}
 function followUps(){const f=document.createElement('div');f.className='follow';['Compare 3 AIs','Fair Check','Plan next steps','Explain simply'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{input.value=x+': ';input.focus()};f.appendChild(b)});chat.appendChild(f)}
 async function sendMsg(e){e.preventDefault();const text=input.value.trim();if(!text)return;input.value='';addMsg('user',text);history.push({role:'user',content:text});
 const wait=addMsg('assistant','Thinking…');
