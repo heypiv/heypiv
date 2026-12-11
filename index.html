@@ -64,8 +64,8 @@ h1{font-size:clamp(30px,6vw,52px);margin:14px 0 4px}.sub{font-size:20px;color:#5
 
 <div class="modal" id="loginModal"><div class="card"><img src="/logo.png">
 <h2>piv, made yours.</h2><p>Growing with you.</p>
-<input id="name" placeholder="Your name"><input id="email" type="email" placeholder="Email">
-<input id="nickname" placeholder="What should you call me? (default piv)">
+<input id="userName" placeholder="Your name"><input id="userEmail" type="email" placeholder="Email">
+<input id="userNickname" placeholder="What should you call me? (default piv)">
 <button class="primary" onclick="saveLogin()">Start using piv</button>
 <p class="note">Testing login saved on this device. Full account login coming soon.</p>
 <button class="pill" onclick="loginModal.classList.remove('open')">Continue as guest</button></div></div>
@@ -77,7 +77,7 @@ const quotes=['Small steps daily beat big plans someday.','Confused is not weak.
 quote.innerHTML='“'+quotes[new Date().getDate()%quotes.length]+'”<small>✨ Quote of the day ♡</small>';
 function applyUser(){ if(user){loginBtn.textContent='Hi, '+(user.name||'friend'); nickLabel.textContent=user.nickname||'piv'; input.placeholder='Ask '+(user.nickname||'piv')+' anything…';}}
 function openLogin(){loginModal.classList.add('open')}
-function saveLogin(){user={name:name.value.trim(),email:email.value.trim(),nickname:nickname.value.trim()||'piv'};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
+function saveLogin(){user={name:userName.value.trim(),email:userEmail.value.trim(),nickname:userNickname.value.trim()||'piv'};localStorage.setItem('pivUser',JSON.stringify(user));loginModal.classList.remove('open');applyUser();addMsg('assistant','Hey '+(user.name||'friend')+', I am '+(user.nickname||'piv')+'. What is on your mind?');}
 function setMode(m,prefix){mode=m;input.value=prefix;input.focus()}
 function addMsg(role,text){const d=document.createElement('div');d.className='msg'+(role==='user'?' me':'');d.textContent=text;chat.appendChild(d);hero.style.display='none';window.scrollTo(0,document.body.scrollHeight);return d}
 function followUps(){const f=document.createElement('div');f.className='follow';['Compare 3 AIs','Fair Check','Plan next steps','Explain simply'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{input.value=x+': ';input.focus()};f.appendChild(b)});chat.appendChild(f)}
